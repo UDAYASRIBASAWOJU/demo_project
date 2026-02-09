@@ -5,6 +5,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.PreparedStatement;
 
 public class SaveEmployee {
 
@@ -28,12 +29,21 @@ public class SaveEmployee {
 
     public static void saveEmployee() throws SQLException{
         // Step 3: Create Statement
-    	Statement stm = con.createStatement();
+    	//Statement stm = con.createStatement();
             
         //Step 4: Execute Query
-        stm.execute("DELETE FROM employee WHERE id = 6");
-        stm.execute("INSERT INTO employee VALUES (6, 'Lally', 12000, 'lallyb@gmail.com', 8765434567)");
+//        stm.execute("DELETE FROM employee WHERE id = 6");
+//        stm.execute("INSERT INTO employee VALUES (6, 'Lally', 12000, 'lallyb@gmail.com', 8765434567)");
 
+    	PreparedStatement ps = con.prepareStatement("insert into employee values(?, ?, ?, ?, ?)");
+
+    	ps.setInt(1, 18);
+    	ps.setString(2, "Abc");
+    	ps.setInt(3, 13000);
+    	ps.setString(4,"kjhgf@gmail.com");
+    	ps.setLong(5, 67889843L);
+    	
+    	ps.execute(); 
         System.out.println("Inserted Successfully\n");
     }
     
